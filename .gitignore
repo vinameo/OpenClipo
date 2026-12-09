@@ -1,0 +1,42 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Node / Frontend
+node_modules/
+studio/dist/
+website/dist/
+website/.astro/
+
+# Rust / Tauri
+studio/src-tauri/target/
+studio/src-tauri/gen/
+# Bundled external binaries fetched/built at CI or local packaging time
+studio/src-tauri/binaries/*
+!studio/src-tauri/binaries/.gitkeep
+
+# Python / Sidecar
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+ai-media-kit/build/
+ai-media-kit/dist/
+ai-media-kit/data/
+ai-media-kit/output/
+*.spec.bak
+
+# Runtime data & logs
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
