@@ -1,0 +1,13 @@
+{
+  "name": "openclipo-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static HTML, CSS, and JS landing page for OpenClipo (Cloudflare Pages)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/build.mjs && node --check src/client.js && node --check tests/landing.test.mjs",
+    "test": "node scripts/build.mjs && node --test tests/landing.test.mjs",
+    "preview": "node scripts/serve.mjs"
+  }
+}

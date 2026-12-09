@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/src-tauri/icons/32x32.png" />
+    <title>OpenClipo</title>
+    <script>
+      (function () {
+        var mode = "system";
+        try {
+          var raw = localStorage.getItem("openclipo.settings");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var theme = parsed && parsed.state && parsed.state.theme;
+            if (theme === "light" || theme === "dark" || theme === "system") mode = theme;
+          }
+        } catch (_) {}
+        var dark = mode === "dark";
+        if (mode === "system") {
+          try {
+            dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          } catch (_) {
+            dark = false;
+          }
+        }
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

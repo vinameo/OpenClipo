@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "OpenClipo — Free & Open-Source AI Studio for 2D Animated Short Films",
+    "description": "OpenClipo is a free, open-source standalone desktop studio (macOS & Windows) for making 2D animated short films with AI — from idea, script, and storyboard to images, motion, voice, and MP4. No login required.",
+    "keywords": "OpenClipo, AI animation studio, 2D AI short film, open source AI video editor, storyboard to MP4, Tauri desktop app, macOS, Windows"
+  },
+  "nav": {
+    "home": "Home",
+    "sections_label": "Home page sections",
+    "features": "Features",
+    "workflow": "Workflow",
+    "opensource": "Open Source",
+    "platforms": "Platforms",
+    "faq": "FAQ",
+    "github": "GitHub",
+    "download": "Download",
+    "language": "Language",
+    "menu_toggle": "Toggle navigation menu"
+  },
+  "hero": {
+    "badge": "100% Free & Open Source (MIT) · No Login Needed",
+    "title": "Make 2D animated films with AI,",
+    "title_highlight": "from idea to MP4",
+    "subtitle": "OpenClipo is a standalone desktop film studio that runs directly on your computer. Launch the app and start creating right away — develop scripts, arrange storyboards, generate images, motion, and voice narration, then export MP4.",
+    "cta_download": "Download Latest Release",
+    "cta_github": "View on GitHub",
+    "cta_explore": "Explore features",
+    "os_hint_macos": "Detected macOS · Download .dmg from GitHub Releases",
+    "os_hint_windows": "Detected Windows · Download .exe / .msi from GitHub Releases",
+    "os_hint_default": "Available for macOS (Apple Silicon & Intel) and Windows 10/11 on GitHub Releases",
+    "perk_no_login": "No account or login required",
+    "perk_no_watermark": "No watermark, bundled ffmpeg",
+    "perk_bilingual": "English & Vietnamese · MIT License"
+  },
+  "mockup": {
+    "project": "The Three Little Pigs",
+    "scenes": "Scenes",
+    "scene_1": "Sunrise on the hill",
+    "scene_2": "The brick house",
+    "scene_3": "The farm from above",
+    "scene_4": "The farmyard",
+    "inspector": "Inspector",
+    "image_prompt": "Image prompt",
+    "track_video": "Video",
+    "track_voice": "Voice",
+    "track_music": "Music"
+  },
+  "providers": {
+    "title": "Works seamlessly with local browser bridges and cloud AI APIs",
+    "voice_kit": "AI Media Kit (Python Sidecar)"
+  },
+  "features": {
+    "title": "Everything you need to make a film, in one desktop app",
+    "subtitle": "Stop stitching five separate tools together. OpenClipo keeps your entire film project in a single local folder, from the first line of your idea to the final H.264 MP4.",
+    "workflow": {
+      "title": "A clear 6-step workflow",
+      "desc": "Idea, script, storyboard, images, motion, film. Move step by step or jump freely between stages with live progress in the sidebar."
+    },
+    "providers": {
+      "title": "Many AIs, one for each job",
+      "desc": "Pick a dedicated provider and model for text, images, video, and voice. When a new model launches, just type its name and run."
+    },
+    "local_kits": {
+      "title": "Bundled Python Sidecar & Browser Bridge",
+      "desc": "The built-in ai-media-kit sidecar connects Studio to your signed-in Gemini and Google Flow Chrome tabs — no Python install or API key required."
+    },
+    "storyboard": {
+      "title": "Drag-and-drop storyboard",
+      "desc": "Reorder scenes effortlessly. Every scene holds its own description, narration script, image prompt, and motion prompt."
+    },
+    "timeline": {
+      "title": "Visual canvas timeline",
+      "desc": "Inspect scene timing and film structure at a glance across dedicated video, voice narration, and music tracks."
+    },
+    "voice": {
+      "title": "OmniVoice AI narration",
+      "desc": "Generate cloned voice narration per scene via the built-in Voice Colab bridge inside ai-media-kit, auto-started alongside Studio."
+    },
+    "redo": {
+      "title": "Redo just the scene you need",
+      "desc": "Unhappy with one shot? Regenerate its keyframe or video clip alone while keeping every other scene untouched."
+    },
+    "own_data": {
+      "title": "100% local-first & instant launch",
+      "desc": "No sign-up wall, no cloud lock-in. Open the app and enter Studio immediately. Projects are plain folders on disk; API keys stay in OS Keychain."
+    },
+    "bilingual": {
+      "title": "English, Vietnamese, Light & Dark",
+      "desc": "Switch between English and Vietnamese anytime, with Light, Dark, or System appearance synchronized to your OS."
+    }
+  },
+  "steps": {
+    "title": "From idea to film in 6 steps",
+    "subtitle": "Follow the pipeline in order or jump back and forth anytime. AI handles the heavy lifting; you direct every cut.",
+    "image_alt": "Character turnaround sheet of two little pigs drawn from three angles",
+    "1": {
+      "title": "Idea",
+      "desc": "Write a brief premise and choose 16:9, 9:16, or 1:1. AI expands it into a logline, character bios, and 3-act outline."
+    },
+    "2": {
+      "title": "Script",
+      "desc": "Turn your outline into a screenplay, then split it into a structured JSON scene list with one click."
+    },
+    "3": {
+      "title": "Storyboard",
+      "desc": "Drag scenes to reorder, refine visual descriptions, and polish image and motion prompts before rendering."
+    },
+    "4": {
+      "title": "Images",
+      "desc": "Generate consistent keyframes for every scene or batch-render missing frames automatically."
+    },
+    "5": {
+      "title": "Motion",
+      "desc": "Animate keyframes into video clips and synthesize voice narration for each scene."
+    },
+    "6": {
+      "title": "Film",
+      "desc": "Preview normalized H.264 clips and join the entire project into a clean MP4 using bundled ffmpeg."
+    }
+  },
+  "ai": {
+    "title": "AI your way",
+    "subtitle": "Mix zero-key local browser bridges with official cloud APIs in the same project.",
+    "local_title": "Bundled Python Sidecar (ai-media-kit)",
+    "local_desc": "Auto-starts with OpenClipo. Connects to Gemini Web and Google Flow via the included Chrome Extension, plus OmniVoice on Google Colab T4.",
+    "cloud_title": "Cloud APIs (Bring Your Own Key)",
+    "cloud_desc": "Plug in API keys for OpenAI, Gemini API, or Anthropic Claude. Keys are stored exclusively in macOS Keychain or Windows Credential Manager.",
+    "col_task": "Capability",
+    "col_local": "Local Sidecar (ai-media-kit)",
+    "col_cloud": "Cloud API (OS Keychain)",
+    "kind_text": "Text & Script",
+    "kind_image": "Keyframes & 2K Export",
+    "kind_video": "Video Clips",
+    "kind_voice": "Voice Narration"
+  },
+  "free": {
+    "title": "Free & Open Source. Forever.",
+    "subtitle": "Released under the MIT License on GitHub. No accounts, no telemetry walls, no subscriptions.",
+    "no_login": "Zero login wall — opens straight into the Studio workspace",
+    "no_setup": "Python sidecar (ai-media-kit) and ffmpeg come pre-bundled",
+    "no_watermark": "No watermark and no limit on projects or exports",
+    "mit_license": "100% open-source MIT codebase on GitHub — fork, inspect, and extend",
+    "note": "Note: OpenClipo itself is 100% free. If you opt to use paid cloud APIs (OpenAI, Gemini API, Claude), those providers bill your own API key directly.",
+    "price": "$0",
+    "price_period": "forever · MIT License",
+    "card_cta": "Download on GitHub Releases",
+    "card_sub": "macOS (.dmg) · Windows (.exe / .msi) · Chrome Extension (.zip)"
+  },
+  "platforms": {
+    "title": "Native desktop performance via Tauri v2",
+    "subtitle": "Lightweight Rust shell, React 19 interface, and a standalone Python sidecar + ffmpeg packaged ready to run.",
+    "macos_title": "macOS (Apple Silicon & Intel)",
+    "macos_desc": "Universal .dmg installers for M1/M2/M3/M4 and Intel Macs. Unsigned community build: on first launch, right-click OpenClipo.app → Open (or allow in System Settings → Privacy & Security).",
+    "windows_title": "Windows 10 & 11 (64-bit)",
+    "windows_desc": "NSIS (.exe) and MSI installers with WebView2. Unsigned community build: on first launch, click “More info” → “Run anyway” if Windows SmartScreen prompts.",
+    "download_macos": "Get macOS .dmg on GitHub",
+    "download_windows": "Get Windows .exe on GitHub"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Do I need to register an account or log in to use OpenClipo?",
+        "a": "No. OpenClipo is a 100% standalone desktop application. As soon as you open the app on your Mac or Windows PC, you enter the Studio workspace immediately."
+      },
+      {
+        "q": "Do I need to install Python or ffmpeg manually?",
+        "a": "No. Release installers on GitHub bundle both the compiled ai-media-kit Python sidecar and static ffmpeg/ffprobe binaries, so everything works out of the box."
+      },
+      {
+        "q": "Is OpenClipo completely free and open source?",
+        "a": "Yes. OpenClipo is licensed under the MIT License at github.com/vinameo/OpenClipo with zero paid tiers or watermarks. You only pay third-party AI providers if you choose to use your own cloud API keys."
+      },
+      {
+        "q": "Where are my film projects and API keys stored?",
+        "a": "Everything stays on your machine. Each project is a plain folder containing project.json, images, clips, audio, and MP4 renders. API keys are saved in macOS Keychain or Windows Credential Manager — never inside project files."
+      },
+      {
+        "q": "How do I connect Gemini Web or Google Flow without an API key?",
+        "a": "Download openclipo-extension.zip from the same GitHub Release page, load it unpacked in chrome://extensions (Developer mode), and keep a signed-in Gemini or Flow tab open. Studio's built-in Python sidecar connects automatically."
+      }
+    ]
+  },
+  "final": {
+    "title": "Your next short film starts on your desktop",
+    "subtitle": "Download the latest release from GitHub — free, open source, and ready in seconds."
+  },
+  "footer": {
+    "description": "Open-source standalone desktop AI studio for 2D animated short films on macOS and Windows.",
+    "tagline": "MIT Licensed · Built with Tauri v2, React, and Python.",
+    "product": "Product",
+    "opensource": "Open Source",
+    "releases": "GitHub Releases (Download)",
+    "source": "GitHub Repository",
+    "issues": "Report an Issue",
+    "license": "MIT License"
+  }
+}

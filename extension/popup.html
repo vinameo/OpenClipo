@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenClipo</title>
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; padding: 11px; width: 360px; background: #0f1115; color: #e5e7eb; font-size: 12px; }
+    .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+    .title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .ver { font-size: 11px; color: #9ca3af; background: #1f2430; padding: 2px 6px; border-radius: 4px; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; }
+    .icon-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card { border: 1px solid #262b36; background: #161922; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sub-name { font-weight: 600; font-size: 12.5px; }
+    .pill { font-size: 10.5px; padding: 1.5px 6px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .ok { background: rgba(34,197,94,.16); color: #4ade80; }
+    .run { background: rgba(245,158,11,.16); color: #fbbf24; }
+    .err { background: rgba(248,113,113,.16); color: #f87171; }
+    .off { background: rgba(156,163,175,.16); color: #9ca3af; }
+    .ports { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin: 8px 0 2px; align-items: end; }
+    label { display: block; font-size: 10px; color: #9ca3af; margin-bottom: 2px; }
+    input, select { width: 100%; box-sizing: border-box; background: #0f1115; border: 1px solid #2d3340; color: #e5e7eb; border-radius: 5px; padding: 4px 6px; font-size: 12px; }
+    button { cursor: pointer; border: 1px solid #2d3340; background: #202532; color: #e5e7eb; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
+    button:hover { background: #2b3244; }
+    .btn-sm { padding: 3px 7px; font-size: 10.5px; }
+    .sub-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+    .sub-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .meta { font-size: 10.5px; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .section-hdr { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 5px; }
+    .section-title { font-weight: 600; font-size: 11.5px; color: #d1d5db; }
+    .log-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .log-item { border: 1px solid #262b36; background: #161922; border-radius: 7px; padding: 6px 8px; }
+    .log-main { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .log-kind { font-weight: 600; font-size: 11px; display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .log-type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub-tag { font-size: 9.5px; padding: 1px 5px; border-radius: 4px; background: #232836; color: #cbd5e1; text-transform: uppercase; flex-shrink: 0; }
+    .log-detail { font-size: 10.5px; color: #9ca3af; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-err { color: #f87171; }
+    .empty { color: #9ca3af; font-size: 11px; padding: 8px; text-align: center; border: 1px dashed #262b36; border-radius: 7px; margin-bottom: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="title">OpenClipo <span class="ver" id="ver">v0.1.047</span></div>
+    <div class="hdr-actions" id="homeHeaderActions">
+      <button id="openPanel">Side Panel</button>
+      <button id="openSettings" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="hdr-actions hidden" id="settingsHeaderActions">
+      <button id="backHome">← Back</button>
+    </div>
+  </div>
+
+  <div id="homeView">
+    <div class="section-hdr" style="margin-top:0;">
+      <span class="section-title" id="recentTitle">Recent API Requests</span>
+      <span class="meta" id="recentCount"></span>
+    </div>
+    <div id="recentLogs" class="log-list"></div>
+
+    <div class="section-hdr">
+      <span class="section-title" id="connectionsTitle">Connections</span>
+    </div>
+    <div id="subs"></div>
+  </div>
+
+  <div id="settingsView" class="hidden">
+    <div class="card">
+      <div class="row" style="margin-bottom:6px;">
+        <span class="sub-name" id="langLabel">Language</span>
+        <span class="meta" id="langHint">Default: English</span>
+      </div>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
+    <div class="section-hdr">
+      <span class="section-title" id="portsTitle">HTTP & WebSocket Ports</span>
+    </div>
+    <div id="settingsSubs"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

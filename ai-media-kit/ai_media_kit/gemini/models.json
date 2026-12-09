@@ -1,0 +1,72 @@
+{
+  "default_model": "hydrogen",
+  "default_thinking_level": "medium",
+  "default_aspect_ratio": "16:9",
+  "default_image_quality": "2k",
+  "models": {
+    "hydrogen": {
+      "display_name": "Hydrogen",
+      "ui_labels": ["Hydrogen", "4 Hydrogen", "Gemini 4 Hydrogen"],
+      "aliases": ["hydrogen", "gemini-hydrogen", "gemini-4-hydrogen", "default"],
+      "wire_id": "56fdd199312815e2",
+      "captured": true
+    },
+    "pro": {
+      "display_name": "Pro",
+      "ui_labels": ["Pro"],
+      "aliases": ["pro", "gemini-pro"],
+      "wire_id": "e6fa609c3fa255c0",
+      "captured": true
+    }
+  },
+  "thinking_levels": {
+    "low": {
+      "display_name": "Thấp",
+      "ui_labels": ["Thấp", "Low"],
+      "aliases": ["low", "thấp", "thap", "minimal"],
+      "wire_code": 1,
+      "captured": true
+    },
+    "medium": {
+      "display_name": "Trung bình",
+      "ui_labels": ["Trung bình", "Medium"],
+      "aliases": ["medium", "trung bình", "trung binh", "mid", "balanced"],
+      "wire_code": 4,
+      "captured": true
+    },
+    "high": {
+      "display_name": "Cao",
+      "ui_labels": ["Cao", "High"],
+      "aliases": ["high", "cao", "deep"],
+      "wire_code": 2,
+      "captured": true
+    }
+  },
+  "aspect_ratios": {
+    "16:9": { "captured": true, "wire_pair": [63, 65], "expected_size": [1376, 768] },
+    "9:16": { "captured": true, "wire_pair": [59, 65], "expected_size": [768, 1376] },
+    "1:1": { "captured": false, "wire_pair": null },
+    "4:3": { "captured": false, "wire_pair": null },
+    "3:4": { "captured": false, "wire_pair": null }
+  },
+  "image_qualities": {
+    "1k": {
+      "display_name": "Standard (1K)",
+      "aliases": ["1k", "standard", "fast", "canvas"],
+      "uses_upsample_rpc": false
+    },
+    "2k": {
+      "display_name": "High Resolution (2K)",
+      "aliases": ["2k", "high", "upscale", "upsampled", "full"],
+      "uses_upsample_rpc": true,
+      "download_suffix": "=s0-d-I"
+    }
+  },
+  "rpcs": {
+    "list_conversations": { "rpcid": "MaZiqc", "captured": true },
+    "get_conversation": { "rpcid": "hNvQHb", "captured": true },
+    "delete_conversation": { "rpcid": "GzXR5e", "captured": true },
+    "sync_thinking_pref": { "rpcid": "L5adhe", "captured": true },
+    "upsample_image": { "rpcid": "c8o8Fe", "captured": true }
+  }
+}

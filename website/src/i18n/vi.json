@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "OpenClipo — Studio AI Mã Nguồn Mở & Miễn Phí Làm Phim Hoạt Hình 2D",
+    "description": "OpenClipo là phần mềm desktop mã nguồn mở (MIT) chạy độc lập trên macOS và Windows giúp làm phim ngắn hoạt hình 2D bằng AI: từ ý tưởng, kịch bản, storyboard tới ảnh, chuyển động, giọng đọc và xuất MP4. Không cần đăng nhập.",
+    "keywords": "OpenClipo, làm phim hoạt hình AI, phần mềm làm phim 2D miễn phí, mã nguồn mở, storyboard sang MP4, Tauri, macOS, Windows"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "sections_label": "Các mục trang chủ",
+    "features": "Tính năng",
+    "workflow": "Quy trình",
+    "opensource": "Mã nguồn mở",
+    "platforms": "Nền tảng",
+    "faq": "Câu hỏi",
+    "github": "GitHub",
+    "download": "Tải về",
+    "language": "Ngôn ngữ",
+    "menu_toggle": "Mở menu điều hướng"
+  },
+  "hero": {
+    "badge": "Miễn phí & Mã nguồn mở 100% (MIT) · Không cần đăng nhập",
+    "title": "Làm phim hoạt hình 2D bằng AI,",
+    "title_highlight": "từ ý tưởng tới MP4",
+    "subtitle": "OpenClipo là studio làm phim desktop chạy độc lập ngay trên máy tính của bạn. Mở app là vào thẳng màn hình làm việc — viết kịch bản, sắp xếp storyboard, tạo ảnh, chuyển động, giọng đọc rồi xuất file MP4.",
+    "cta_download": "Tải bản mới nhất",
+    "cta_github": "Mã nguồn GitHub",
+    "cta_explore": "Xem tính năng",
+    "os_hint_macos": "Đã nhận diện macOS · Tải bộ cài .dmg trên GitHub Releases",
+    "os_hint_windows": "Đã nhận diện Windows · Tải bộ cài .exe / .msi trên GitHub Releases",
+    "os_hint_default": "Hỗ trợ macOS (Apple Silicon & Intel) và Windows 10/11 trên GitHub Releases",
+    "perk_no_login": "Mở lên dùng ngay, không đăng nhập",
+    "perk_no_watermark": "Không watermark, kèm sẵn ffmpeg",
+    "perk_bilingual": "English & Tiếng Việt · Giấy phép MIT"
+  },
+  "mockup": {
+    "project": "Ba chú heo con",
+    "scenes": "Cảnh",
+    "scene_1": "Bình minh trên đồi",
+    "scene_2": "Ngôi nhà gạch",
+    "scene_3": "Trang trại nhìn từ trên cao",
+    "scene_4": "Sân trại",
+    "inspector": "Thuộc tính",
+    "image_prompt": "Prompt ảnh",
+    "track_video": "Video",
+    "track_voice": "Giọng",
+    "track_music": "Nhạc"
+  },
+  "providers": {
+    "title": "Kết nối linh hoạt với cầu nối trình duyệt trên máy và các Cloud AI API",
+    "voice_kit": "AI Media Kit (Python Sidecar)"
+  },
+  "features": {
+    "title": "Mọi thứ để làm một bộ phim, gọn trong một phần mềm desktop",
+    "subtitle": "Không còn cảnh nhảy qua năm công cụ rời rạc. OpenClipo giữ trọn dự án phim trong một thư mục trên máy, từ dòng ý tưởng đầu tiên tới file MP4 hoàn chỉnh.",
+    "workflow": {
+      "title": "Quy trình 6 bước rõ ràng",
+      "desc": "Ý tưởng, kịch bản, storyboard, hình ảnh, chuyển động, phim. Đi tuần tự hoặc nhảy sang bất kỳ bước nào với tiến độ trực quan ở thanh bên."
+    },
+    "providers": {
+      "title": "Nhiều AI, chọn riêng cho từng việc",
+      "desc": "Chọn nhà cung cấp và model độc lập cho chữ, ảnh, video và giọng đọc. Khi có model mới ra mắt, chỉ cần gõ tên là dùng ngay."
+    },
+    "local_kits": {
+      "title": "Đóng gói sẵn Python Sidecar & Cầu nối Chrome",
+      "desc": "Sidecar ai-media-kit đi kèm tự động nối Studio với tab Gemini và Google Flow bạn đang đăng nhập trên Chrome — không cần cài Python hay API key."
+    },
+    "storyboard": {
+      "title": "Storyboard kéo thả trực quan",
+      "desc": "Kéo thả để đổi thứ tự cảnh. Mỗi cảnh lưu riêng mô tả, lời dẫn thoại, prompt tạo ảnh và prompt chuyển động."
+    },
+    "timeline": {
+      "title": "Timeline vẽ trên Canvas mượt mà",
+      "desc": "Quan sát thời lượng từng cảnh và tổng thể bộ phim ngay lập tức trên các rãnh video, giọng đọc và nhạc nền."
+    },
+    "voice": {
+      "title": "Giọng đọc clone AI (OmniVoice)",
+      "desc": "Tạo lời dẫn cho từng cảnh qua dịch vụ Voice Colab tích hợp trong ai-media-kit, tự động khởi chạy cùng Studio."
+    },
+    "redo": {
+      "title": "Làm lại đúng cảnh cần sửa",
+      "desc": "Chưa ưng một khung hình? Tạo lại ảnh hay video của riêng cảnh đó mà không ảnh hưởng các cảnh còn lại. Mọi nội dung AI tạo đều sửa tay được."
+    },
+    "own_data": {
+      "title": "100% độc lập trên máy, không tài khoản",
+      "desc": "Không cổng đăng nhập, không phụ thuộc máy chủ trung gian. Dự án là thư mục thường trên ổ đĩa; API key cất an toàn trong Keychain của hệ điều hành."
+    },
+    "bilingual": {
+      "title": "Song ngữ Anh – Việt, Sáng & Tối",
+      "desc": "Chuyển đổi tức thì giữa Tiếng Việt và Tiếng Anh, hỗ trợ giao diện Sáng, Tối hoặc tự động theo hệ điều hành."
+    }
+  },
+  "steps": {
+    "title": "Từ ý tưởng tới phim trong 6 bước",
+    "subtitle": "Đi theo thứ tự hoặc quay lại chỉnh bất cứ lúc nào. AI gánh phần nặng, bạn toàn quyền đạo diễn.",
+    "image_alt": "Bảng thiết kế nhân vật hai chú heo con vẽ từ ba góc nhìn",
+    "1": {
+      "title": "Ý tưởng",
+      "desc": "Nhập vài dòng mô tả và chọn tỉ lệ 16:9, 9:16 hoặc 1:1. AI triển khai thành logline, hồ sơ nhân vật và dàn ý 3 hồi."
+    },
+    "2": {
+      "title": "Kịch bản",
+      "desc": "Phát triển dàn ý thành kịch bản phân cảnh, sau đó tách tự động thành danh sách cảnh có cấu trúc."
+    },
+    "3": {
+      "title": "Storyboard",
+      "desc": "Kéo thả sắp xếp cảnh, tinh chỉnh mô tả và trau chuốt prompt ảnh / chuyển động trước khi dựng."
+    },
+    "4": {
+      "title": "Hình ảnh",
+      "desc": "Tạo khung hình chính cho từng cảnh hoặc bấm tạo hàng loạt cho các cảnh còn thiếu."
+    },
+    "5": {
+      "title": "Chuyển động",
+      "desc": "Biến khung hình tĩnh thành video clip chuyển động và tạo file giọng đọc cho từng phân cảnh."
+    },
+    "6": {
+      "title": "Phim",
+      "desc": "Xem trước clip chuẩn H.264 và ghép toàn bộ dự án thành file MP4 hoàn chỉnh nhờ ffmpeg tích hợp sẵn."
+    }
+  },
+  "ai": {
+    "title": "AI theo cách của bạn",
+    "subtitle": "Kết hợp linh hoạt cầu nối trình duyệt miễn phí trên máy với các Cloud API chính hãng trong cùng một dự án.",
+    "local_title": "Python Sidecar tích hợp sẵn (ai-media-kit)",
+    "local_desc": "Tự bật ngầm cùng OpenClipo. Nối với Gemini Web và Google Flow qua Chrome Extension đi kèm, cùng OmniVoice trên Google Colab T4.",
+    "cloud_title": "Dịch vụ Cloud API (Dùng key của bạn)",
+    "cloud_desc": "Nhập API key OpenAI, Gemini API hoặc Anthropic Claude. Key được bảo vệ trong macOS Keychain hoặc Windows Credential Manager.",
+    "col_task": "Hạng mục",
+    "col_local": "Sidecar trên máy (ai-media-kit)",
+    "col_cloud": "Cloud API (OS Keychain)",
+    "kind_text": "Kịch bản & Văn bản",
+    "kind_image": "Khung hình & Xuất ảnh 2K",
+    "kind_video": "Video chuyển động",
+    "kind_voice": "Giọng đọc AI"
+  },
+  "free": {
+    "title": "Miễn phí & Mã nguồn mở. Mãi mãi.",
+    "subtitle": "Phát hành theo giấy phép MIT trên GitHub. Không cần tạo tài khoản, không thu phí thuê bao, không giới hạn.",
+    "no_login": "Không cần đăng nhập — mở phần mềm là vào thẳng màn hình làm việc",
+    "no_setup": "Đóng gói kèm sẵn Python sidecar (ai-media-kit) và ffmpeg/ffprobe",
+    "no_watermark": "Không đóng dấu watermark, không giới hạn số lượng dự án phim",
+    "mit_license": "100% mã nguồn mở MIT trên GitHub — tự do kiểm tra, tuỳ biến và đóng góp",
+    "note": "Lưu ý: Phần mềm OpenClipo hoàn toàn miễn phí. Nếu bạn chọn dùng thêm Cloud API trả phí (OpenAI, Gemini API, Claude), chi phí do hãng đó tính trực tiếp trên API key của bạn.",
+    "price": "0đ",
+    "price_period": "trọn đời · Giấy phép MIT",
+    "card_cta": "Tải về từ GitHub Releases",
+    "card_sub": "macOS (.dmg) · Windows (.exe / .msi) · Chrome Extension (.zip)"
+  },
+  "platforms": {
+    "title": "Hiệu năng desktop thực thụ với Tauri v2",
+    "subtitle": "Nhân Rust gọn nhẹ, giao diện React 19 mượt mà cùng Python sidecar và ffmpeg đóng gói sẵn trong bộ cài.",
+    "macos_title": "macOS (Apple Silicon & Intel)",
+    "macos_desc": "Bộ cài .dmg cho cả Mac chip M1/M2/M3/M4 và Mac Intel. Bản cộng đồng chưa ký Apple ID: lần mở đầu tiên bấm chuột phải vào OpenClipo.app → Open (hoặc cho phép trong System Settings → Privacy & Security).",
+    "windows_title": "Windows 10 & 11 (64-bit)",
+    "windows_desc": "Bộ cài .exe (NSIS) và .msi dùng WebView2. Bản cộng đồng chưa ký số: lần đầu mở nếu hiện Windows SmartScreen, bấm “More info” → “Run anyway”.",
+    "download_macos": "Tải bản macOS (.dmg) trên GitHub",
+    "download_windows": "Tải bản Windows (.exe) trên GitHub"
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp",
+    "items": [
+      {
+        "q": "Tôi có cần đăng ký tài khoản hay đăng nhập để dùng OpenClipo không?",
+        "a": "Không. OpenClipo là phần mềm desktop chạy độc lập 100%. Khi mở phần mềm trên Mac hoặc Windows, bạn vào thẳng không gian dựng phim ngay lập tức."
+      },
+      {
+        "q": "Tôi có phải tự cài Python hay ffmpeg trên máy không?",
+        "a": "Không cần. Bộ cài trên GitHub Releases đã đóng gói sẵn binary Python sidecar (ai-media-kit) cùng ffmpeg và ffprobe, tải về cài là dùng được ngay."
+      },
+      {
+        "q": "OpenClipo có miễn phí và mở mã nguồn thật không?",
+        "a": "Có. Toàn bộ mã nguồn được mở theo giấy phép MIT tại github.com/vinameo/OpenClipo, không có gói trả phí và không gắn watermark lên phim."
+      },
+      {
+        "q": "Dự án phim và API key của tôi được lưu ở đâu?",
+        "a": "Hoàn toàn trên ổ cứng máy tính của bạn. Mỗi bộ phim là một thư mục chứa project.json, ảnh, clip, âm thanh và file MP4 xuất ra. API key nằm trong Keychain (macOS) hoặc Credential Manager (Windows), không bao giờ ghi vào file dự án."
+      },
+      {
+        "q": "Làm sao nối với Gemini Web và Google Flow mà không tốn API key?",
+        "a": "Tải thêm file openclipo-extension.zip ngay trong mục GitHub Releases, giải nén và nạp bằng Load unpacked tại chrome://extensions (bật Developer mode), sau đó mở sẵn tab Gemini hoặc Google Flow đã đăng nhập."
+      }
+    ]
+  },
+  "final": {
+    "title": "Bộ phim hoạt hình đầu tiên bắt đầu ngay trên máy tính của bạn",
+    "subtitle": "Tải bản phát hành mới nhất từ GitHub — miễn phí, mã nguồn mở và sẵn sàng trong vài giây."
+  },
+  "footer": {
+    "description": "Studio desktop mã nguồn mở làm phim hoạt hình 2D bằng AI trên macOS và Windows.",
+    "tagline": "Giấy phép MIT · Xây dựng với Tauri v2, React và Python.",
+    "product": "Sản phẩm",
+    "opensource": "Mã nguồn mở",
+    "releases": "Tải về (GitHub Releases)",
+    "source": "Kho mã nguồn GitHub",
+    "issues": "Báo lỗi / Góp ý",
+    "license": "Giấy phép MIT"
+  }
+}

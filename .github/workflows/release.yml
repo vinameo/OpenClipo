@@ -1,0 +1,133 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    name: Create Draft Release & Extension Zip
+    runs-on: ubuntu-24.04
+    outputs:
+      tag_name: ${{ steps.meta.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag_name=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Package Chrome Extension
+        run: |
+          zip -r openclipo-extension.zip extension -x "*.DS_Store"
+
+      - name: Create or Update GitHub Release & Upload Extension
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag_name }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "OpenClipo $TAG" --generate-notes --draft
+          fi
+          gh release upload "$TAG" openclipo-extension.zip --clobber
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.label }})
+    needs: create-release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS-Apple-Silicon
+            runner: macos-14
+            target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin --config src-tauri/tauri.release.conf.json"
+          - label: macOS-Intel
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin --config src-tauri/tauri.release.conf.json"
+          - label: Windows-x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            args: "--target x86_64-pc-windows-msvc --config src-tauri/tauri.release.conf.json"
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "studio/src-tauri -> target"
+
+      - name: Install Studio frontend dependencies
+        working-directory: studio
+        run: corepack enable && pnpm install --frozen-lockfile
+
+      - name: Build ai-media-kit Python Sidecar (PyInstaller)
+        working-directory: ai-media-kit
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+          python scripts/build_sidecar.py --target ${{ matrix.target }}
+
+      - name: Fetch static ffmpeg & ffprobe binaries
+        working-directory: studio
+        run: node scripts/fetch-ffmpeg.mjs --target ${{ matrix.target }}
+
+      - name: Configure Tauri Updater Public Key (optional)
+        working-directory: studio
+        shell: bash
+        env:
+          UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.release.conf.json";
+            const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+            const pubkey = (process.env.UPDATER_PUBKEY || "").trim();
+            if (pubkey) {
+              cfg.plugins.updater.pubkey = pubkey;
+            } else {
+              cfg.bundle.createUpdaterArtifacts = false;
+              delete cfg.plugins;
+            }
+            fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + "\n");
+          '
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: studio
+          tagName: ${{ needs.create-release.outputs.tag_name }}
+          releaseName: "OpenClipo ${{ needs.create-release.outputs.tag_name }}"
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

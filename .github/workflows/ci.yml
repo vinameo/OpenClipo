@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - production
+      - develop
+      - "change/**"
+      - "hotfix/**"
+  pull_request:
+    branches:
+      - production
+      - develop
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-and-extension:
+    name: Studio Web, Website & Extension
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Studio dependencies
+        working-directory: studio
+        run: corepack enable && pnpm install --frozen-lockfile
+
+      - name: Studio Typecheck, Vitest & Vite Build
+        working-directory: studio
+        run: ./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vitest run && ./node_modules/.bin/vite build
+
+      - name: Static Website Build & SEO Tests
+        working-directory: website
+        run: node --check scripts/build.mjs && node scripts/build.mjs && node --test tests/landing.test.mjs
+
+      - name: Chrome Extension JS Syntax Check
+        run: |
+          find extension -name "*.js" -print0 | xargs -0 -n1 node --check
+
+  ai-media-kit:
+    name: Python Sidecar (ai-media-kit)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            ai-media-kit/requirements.txt
+            ai-media-kit/requirements-dev.txt
+
+      - name: Install dependencies
+        working-directory: ai-media-kit
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run pytest
+        working-directory: ai-media-kit
+        run: pytest -q
+
+  studio-rust:
+    name: Studio Rust Shell (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "studio/src-tauri -> target"
+
+      - name: Cargo Check & Test
+        working-directory: studio/src-tauri
+        run: cargo check && cargo test

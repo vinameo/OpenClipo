@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "OpenClipo",
+  "version": "0.1.47",
+  "version_name": "0.1.047",
+  "homepage_url": "https://openclipo.com",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA44aohfMAjHW6ldaryxXGizx4ElNhMKI1z/oRwFKHH3ercEOfffARWJ1Dljg2RTRftGE/qxABc4aDPTcPzEwTgy4jh/eNMbqMaf/1tNLVsTFo7MP4ST4p9S++mtuCob3mmWJtbIOnVwi8G/isHp3evLuGQcGBzATcGrs2ocVeIcE5dShsFgpqOdZ+pXTbQe7B9+pcUXlvOIaXQ7jYevjfXCVQqtkgJ27tnyPxOhJsAVaLn/xhas2FtI6eOa9JiANGTWsCGiUALpWkdE8mQi1DAOU3IzxcDh5OZZzF/NIJ2elW2fMysRziaWRJz3oHpj24fMlG8m2lhXDs49KCMFcBlQIDAQAB",
+  "description": "OpenClipo browser bridge with modular sub-extensions (Gemini, Flow, ...)",
+  "icons": {
+    "32": "icons/32.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "webRequest",
+    "scripting",
+    "sidePanel",
+    "debugger",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://flow.google.com/*",
+    "https://flow-content.google/*",
+    "https://labs.google/*",
+    "https://aisandbox-pa.googleapis.com/*",
+    "https://*.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://*.ggpht.com/*",
+    "https://push.clients6.google.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "subs/gemini/page_runner.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "subs/gemini/content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://flow.google.com/*",
+        "https://labs.google/fx/tools/flow*",
+        "https://labs.google/fx/*/tools/flow*"
+      ],
+      "js": [
+        "subs/flow/page_runner.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://flow.google.com/*",
+        "https://labs.google/fx/tools/flow*",
+        "https://labs.google/fx/*/tools/flow*"
+      ],
+      "js": [
+        "subs/flow/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "side_panel": {
+    "default_path": "side_panel.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OpenClipo"
+  }
+}
