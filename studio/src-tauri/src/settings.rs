@@ -273,18 +273,18 @@ fn validate_dir_inside_home(field: &str, value: &str, home: Option<&Path>) -> Ap
             "{field} must be a non-empty path without NUL bytes"
         )));
     }
-    let path = Path::new(value);
-    if path.components().any(|c| matches!(c, Component::ParentDir)) {
+    if Path::new(value)
+        .components()
+        .any(|c| matches!(c, Component::ParentDir))
+    {
         return Err(invalid_settings(format!(
             "{field} must not contain \"..\" components"
         )));
     }
     if let Some(home) = home {
-        if !path.starts_with(home) {
-            return Err(invalid_settings(format!(
-                "{field} must be inside $HOME, got {value:?}"
-            )));
-        }
+        // Same $HOME sandbox as project paths, surfaced as INVALID_SETTINGS here.
+        crate::workspace::validate_project_path_with_home(value, home)
+            .map_err(|error| invalid_settings(format!("{field}: {error}")))?;
     }
     Ok(())
 }

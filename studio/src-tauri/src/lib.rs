@@ -9,6 +9,7 @@ mod commands;
 pub mod db;
 mod error;
 pub mod settings;
+pub mod workspace;
 pub mod legacy;
 pub mod sidecar;
 
@@ -48,7 +49,9 @@ pub fn run() {
             let app_data_dir = app.path().app_data_dir()?;
             let studio_db = db::StudioDb::open(&app_data_dir)
                 .map_err(|e| std::io::Error::other(e.to_string()))?;
-            app.manage(Arc::new(studio_db));
+            let studio_db = Arc::new(studio_db);
+            app.manage(Arc::new(workspace::WorkspaceState::with_db(Arc::clone(&studio_db))));
+            app.manage(studio_db);
             sidecar::start_in_background(app.handle());
             Ok(())
         })
@@ -78,12 +81,21 @@ pub fn run() {
             settings::update_app_settings,
             settings::list_recent_projects,
             settings::list_project_audit_logs,
+            workspace::get_workspace_snapshot,
+            workspace::sync_project_draft,
         ])
         .build(tauri::generate_context!())
         .expect("error while building OpenClipo");
 
     app.run(|app_handle, event| {
         if let tauri::RunEvent::Exit = event {
+            // Flush any coalesced draft before the process goes away.
+            if let Some(state) = app_handle.try_state::<Arc<workspace::WorkspaceState>>() {
+                let state = Arc::clone(&state);
+                if let Err(error) = tauri::async_runtime::block_on(state.flush_now()) {
+                    eprintln!("workspace exit flush failed: {error}");
+                }
+            }
             sidecar::shutdown_sync(app_handle);
         }
     });
