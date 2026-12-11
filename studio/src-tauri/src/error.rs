@@ -13,6 +13,10 @@ pub enum AppError {
     FfmpegMissing,
     #[error("ffmpeg failed: {0}")]
     Ffmpeg(String),
+    #[error("database: {0}")]
+    Db(#[from] rusqlite::Error),
+    #[error("INVALID_SETTINGS: {0}")]
+    InvalidSettings(String),
     #[error("{0}")]
     Invalid(String),
 }

@@ -6,12 +6,17 @@
 pub const IDENTIFIER: &str = "com.openclipo.app";
 
 mod commands;
+pub mod db;
 mod error;
+pub mod settings;
 pub mod legacy;
 pub mod sidecar;
 
+use std::sync::Arc;
+
 use commands::{flow_server, gemini_server, media, project, secrets, voice_server};
 use sidecar::SidecarManager;
+use tauri::Manager;
 
 #[cfg(target_os = "macos")]
 fn set_macos_dock_icon() {
@@ -40,6 +45,10 @@ pub fn run() {
         .setup(|app| {
             #[cfg(target_os = "macos")]
             set_macos_dock_icon();
+            let app_data_dir = app.path().app_data_dir()?;
+            let studio_db = db::StudioDb::open(&app_data_dir)
+                .map_err(|e| std::io::Error::other(e.to_string()))?;
+            app.manage(Arc::new(studio_db));
             sidecar::start_in_background(app.handle());
             Ok(())
         })
@@ -65,6 +74,10 @@ pub fn run() {
             flow_server::flow_server_info,
             flow_server::start_flow_server,
             flow_server::stop_flow_server,
+            settings::get_app_settings,
+            settings::update_app_settings,
+            settings::list_recent_projects,
+            settings::list_project_audit_logs,
         ])
         .build(tauri::generate_context!())
         .expect("error while building OpenClipo");
