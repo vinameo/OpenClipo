@@ -47,6 +47,14 @@ export const en: Translation = {
       label: "Storyboard",
       hint: "Arrange scenes and write image and motion prompts",
     },
+    assets: {
+      label: "Assets",
+      hint: "Generate keyframes for each scene",
+    },
+    production: {
+      label: "Production",
+      hint: "Turn images into clips, assemble the timeline and export the film",
+    },
     images: {
       label: "Images",
       hint: "Generate keyframes for each scene",

@@ -50,7 +50,7 @@ export function ImagesStage() {
 
   return (
     <StageFrame
-      id="images"
+      id="assets"
       actions={
         <>
           <ProviderPicker cap="image" />

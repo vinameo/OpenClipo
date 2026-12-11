@@ -17,7 +17,7 @@ describe("generateImage mid-flight language switch", () => {
     useJobs.setState({ jobs: [] });
     useProject.setState({
       project: newProject(i18n.t("defaults.untitledFilm")),
-      stage: "images",
+      stage: "assets",
       selectedSceneId: null,
       dirty: false,
     });

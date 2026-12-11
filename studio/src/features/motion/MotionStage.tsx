@@ -72,7 +72,7 @@ export function MotionStage() {
 
   return (
     <StageFrame
-      id="motion"
+      id="production"
       actions={
         <>
           <ProviderPicker cap="video" />

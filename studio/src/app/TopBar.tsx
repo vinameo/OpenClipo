@@ -8,7 +8,7 @@ import { isTauri } from "@/lib/tauri";
 import { useProject } from "@/store/project";
 import { STAGES } from "@/features/workflow/stages";
 
-/** Top bar: brand, the six-step stepper, open/save, settings. */
+/** Top bar: brand, the five-step stepper, open/save, settings. */
 export function TopBar({ onSettings }: { onSettings: () => void }) {
   const { t } = useTranslation();
   const { project, stage, setStage, dirty, save, open: openProject, createOnDisk } = useProject();

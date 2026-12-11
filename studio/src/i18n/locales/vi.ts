@@ -35,6 +35,14 @@ export const vi = {
       label: "Storyboard",
       hint: "Sắp xếp cảnh, viết prompt ảnh và chuyển động",
     },
+    assets: {
+      label: "Tài nguyên",
+      hint: "Tạo khung hình chính cho từng cảnh",
+    },
+    production: {
+      label: "Sản xuất",
+      hint: "Biến ảnh thành clip, ghép timeline và xuất phim",
+    },
     images: {
       label: "Hình ảnh",
       hint: "Tạo khung hình chính cho từng cảnh",

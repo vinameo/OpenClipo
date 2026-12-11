@@ -50,7 +50,7 @@ export function FilmStage() {
 
   return (
     <StageFrame
-      id="film"
+      id="production"
       actions={
         <>
           <span className="text-[12px] text-muted-foreground">{t("film.scenesSummary", { count: scenes.length, duration: formatSeconds(total) })}</span>

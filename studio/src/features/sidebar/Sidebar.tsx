@@ -10,14 +10,13 @@ function stageDone(id: StageId, p: Project): boolean {
   switch (id) {
     case "idea": return !!p.idea.expanded.trim();
     case "script": return !!p.script.trim();
+    case "assets": return p.scenes.length > 0 && p.scenes.every((s) => s.image);
     case "storyboard": return p.scenes.length > 0;
-    case "images": return p.scenes.length > 0 && p.scenes.every((s) => s.image);
-    case "motion": return p.scenes.length > 0 && p.scenes.every((s) => s.video);
-    case "film": return false;
+    case "production": return p.scenes.length > 0 && p.scenes.every((s) => s.video);
   }
 }
 
-/** Left panel: project name, the six steps with progress, and the scene list. */
+/** Left panel: project name, the five steps with progress, and the scene list. */
 export function Sidebar() {
   const { t } = useTranslation();
   const { project, stage, setStage, patch, selectedSceneId, selectScene } = useProject();

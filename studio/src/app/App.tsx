@@ -5,25 +5,27 @@ import { FilmStage } from "@/features/film/FilmStage";
 import { IdeaStage } from "@/features/idea/IdeaStage";
 import { ImagesStage } from "@/features/images/ImagesStage";
 import { Inspector } from "@/features/inspector/Inspector";
-import { MotionStage } from "@/features/motion/MotionStage";
 import { ScriptStage } from "@/features/script/ScriptStage";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
 import { Sidebar } from "@/features/sidebar/Sidebar";
 import { StoryboardStage } from "@/features/storyboard/StoryboardStage";
 import { Timeline } from "@/features/timeline/Timeline";
 import { JobsBar } from "@/features/workflow/JobsBar";
-import { useProject } from "@/store/project";
+import { initWorkspaceSync, useProject } from "@/store/project";
 import { useSettings } from "@/store/settings";
 import type { StageId } from "@/store/types";
 import { TopBar } from "./TopBar";
 
+/**
+ * Canonical 5-step stages mapped to the legacy stage views until change
+ * 0006 replaces them: `assets` -> ImagesStage, `production` -> FilmStage.
+ */
 const STAGE_VIEW: Record<StageId, () => React.JSX.Element> = {
   idea: IdeaStage,
   script: ScriptStage,
+  assets: ImagesStage,
   storyboard: StoryboardStage,
-  images: ImagesStage,
-  motion: MotionStage,
-  film: FilmStage,
+  production: FilmStage,
 };
 
 const Handle = ({ v = false }: { v?: boolean }) => (
@@ -45,6 +47,12 @@ export function App() {
 
   useEffect(() => {
     if (!isTauri()) return;
+    // Rust-owned settings (with one-time legacy migration) + workspace events.
+    void useSettings
+      .getState()
+      .hydrate()
+      .catch(console.error);
+    initWorkspaceSync();
     void core.voiceServerInfo().then(
       (info) => {
         const current = useSettings.getState().baseUrls["voice-kit"];
